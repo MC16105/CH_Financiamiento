@@ -6,7 +6,9 @@ import {
 
 import Login from '../pages/Login';
 import Dashboard from '../pages/Dashboard';
+import ComingSoon from '../pages/ComingSoon';
 import ProtectedRoute from '../components/ProtectedRoute';
+import MainLayout from '../layouts/MainLayout';
 
 export default function AppRoutes() {
     return (
@@ -19,15 +21,67 @@ export default function AppRoutes() {
             <Route path="/login" element={<Login />} />
 
             <Route element={<ProtectedRoute />}>
-                <Route
-                    path="/dashboard"
-                    element={<Dashboard />}
-                />
+                <Route element={<MainLayout />}>
 
-                <Route
-                    path="/unauthorized"
-                    element={<h1>403 — Acceso denegado</h1>}
-                />
+                    <Route
+                        path="/dashboard"
+                        element={<Dashboard />}
+                    />
+
+                    <Route
+                        path="/clientes"
+                        element={<ComingSoon title="Clientes" />}
+                    />
+
+                    <Route
+                        path="/creditos"
+                        element={<ComingSoon title="Créditos" />}
+                    />
+
+                    <Route
+                        path="/amortizacion"
+                        element={<ComingSoon title="Amortización" />}
+                    />
+
+                    <Route
+                        path="/pagos"
+                        element={<ComingSoon title="Pagos" />}
+                    />
+
+                    <Route
+                        path="/rutas"
+                        element={<ComingSoon title="Rutas" />}
+                    />
+
+                    <Route
+                        path="/historial"
+                        element={<ComingSoon title="Historial" />}
+                    />
+
+                    <Route element={
+                                <ProtectedRoute roles={['ADMIN', 'PRODUCCION']} />
+                           }>
+                        <Route
+                            path="/reportes"
+                            element={<ComingSoon title="Reportes" />}
+                        />
+                    </Route>
+
+                    <Route element={
+                                <ProtectedRoute roles={['ADMIN']} />
+                           }>
+                        <Route
+                            path="/usuarios"
+                            element={<ComingSoon title="Usuarios" />}
+                        />
+                    </Route>
+
+                    <Route
+                        path="/unauthorized"
+                        element={<h1>403 — Acceso denegado</h1>}
+                    />
+
+                </Route>
             </Route>
 
             <Route
