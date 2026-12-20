@@ -5,7 +5,9 @@ use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\ClienteController;
 
+//Conexion Estable
 Route::get('/health', function () {
     try {
         DB::select('SELECT 1');
@@ -26,6 +28,7 @@ Route::get('/health', function () {
     }
 });
 
+//Autorizaciones y Validaciones
 Route::prefix('auth')->group(function () {
 
     Route::post('/login', [AuthController::class, 'login'])
@@ -40,6 +43,7 @@ Route::prefix('auth')->group(function () {
     });
 });
 
+//Middleware
 Route::middleware(['auth:api', 'active'])->group(function () {
 
     Route::get('/admin/test', function () {
@@ -62,6 +66,7 @@ Route::middleware(['auth:api', 'active'])->group(function () {
 
 });
 
+//Usuarios
 Route::middleware([
     'auth:api',
     'active',
@@ -77,4 +82,28 @@ Route::middleware([
         '/users/{user}/status',
         [UserController::class, 'updateStatus']
     );
+});
+
+//Clientes
+Route::middleware('auth:api')->group(function () {
+
+    Route::get('/clientes', [
+        ClienteController::class, 'index'
+    ]);
+
+    Route::get('/clientes/{cliente}', [
+        ClienteController::class, 'show'
+    ]);
+
+    Route::post('/clientes', [
+        ClienteController::class, 'store'
+    ]);
+
+    Route::put('/clientes/{cliente}', [
+        ClienteController::class, 'update'
+    ]);
+
+    Route::patch('/clientes/{cliente}/status', [
+        ClienteController::class, 'updateStatus'
+    ]);
 });
