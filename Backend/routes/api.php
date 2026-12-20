@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\RoleController;
 
 Route::get('/health', function () {
     try {
@@ -58,4 +60,21 @@ Route::middleware(['auth:api', 'active'])->group(function () {
         ]);
     })->middleware('role:GESTOR');
 
+});
+
+Route::middleware([
+    'auth:api',
+    'active',
+    'role:ADMIN'
+])->group(function () {
+
+    Route::get('/roles', [RoleController::class, 'index']);
+
+    Route::apiResource('users', UserController::class)
+        ->only(['index', 'show', 'store', 'update']);
+
+    Route::patch(
+        '/users/{user}/status',
+        [UserController::class, 'updateStatus']
+    );
 });
