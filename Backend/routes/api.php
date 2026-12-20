@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\GestorController;
 
 //Conexion Estable
 Route::get('/health', function () {
@@ -106,4 +107,9 @@ Route::middleware('auth:api')->group(function () {
     Route::patch('/clientes/{cliente}/status', [
         ClienteController::class, 'updateStatus'
     ]);
+
+    Route::get('/gestores', [
+        GestorController::class, 'index'
+    ]);
+
 });
