@@ -9,7 +9,7 @@ import Dashboard from '../pages/Dashboard';
 import ComingSoon from '../pages/ComingSoon';
 import ProtectedRoute from '../components/ProtectedRoute';
 import MainLayout from '../layouts/MainLayout';
-
+import Users from '../pages/Users';
 export default function AppRoutes() {
     return (
         <Routes>
@@ -72,7 +72,7 @@ export default function AppRoutes() {
                            }>
                         <Route
                             path="/usuarios"
-                            element={<ComingSoon title="Usuarios" />}
+                            element={<Users />}
                         />
                     </Route>
 
