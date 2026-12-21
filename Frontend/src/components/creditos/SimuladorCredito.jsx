@@ -1,24 +1,10 @@
 import { obtenerMananaSV } from '../../utils/fechas';
 import { useState } from 'react';
-
-import {
-    Box,
-    Paper,
-    Typography,
-    TextField,
-    Button,
-    Alert,
-    Stack,
-    Divider,
-    CircularProgress
-} from '@mui/material';
-
+import {Box,Paper,Typography,TextField,Button,Alert,Stack,Divider,CircularProgress} from '@mui/material';
 import CalculateIcon from '@mui/icons-material/Calculate';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
-
 import { creditosApi } from '../../api/creditosApi';
 import AmortizacionTable from './AmortizacionTable';
-
 const FORM_INICIAL = {
     monto: '',
     tasa_interes: '',

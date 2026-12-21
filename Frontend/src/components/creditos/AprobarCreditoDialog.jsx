@@ -1,48 +1,16 @@
-
 import { useEffect, useState } from 'react';
-
-import {
-    Dialog,
-    DialogTitle,
-    DialogContent,
-    DialogActions,
-    Button,
-    TextField,
-    Typography,
-    Box,
-    Stack,
-    Paper,
-    Alert,
-    Chip,
-    Checkbox,
-    FormControlLabel,
-    CircularProgress
-} from '@mui/material';
-
+import {Dialog,DialogTitle,DialogContent,DialogActions,Button,TextField,Typography,Box,Stack,Paper,Alert,Chip,Checkbox,
+    FormControlLabel,CircularProgress} from '@mui/material';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined';
 import CalculateIcon from '@mui/icons-material/Calculate';
-
 import { creditosApi } from '../../api/creditosApi';
-
-import {
-    formatearMoneda,
-    formatearPorcentaje
-} from '../../utils/formatters';
-
+import {formatearMoneda,formatearPorcentaje} from '../../utils/formatters';
 import { obtenerMananaSV } from '../../utils/fechas';
-
 import { ESTADO_CREDITO } from '../../constants/creditos';
-
 import AmortizacionTable from './AmortizacionTable';
 
-export default function AprobarCreditoDialog({
-                                                 open,
-                                                 onClose,
-                                                 onSaved,
-                                                 credito = null
-                                             }) {
-    const [fechaPrimerPago, setFechaPrimerPago] =
-        useState('');
+export default function AprobarCreditoDialog({open,onClose,onSaved,credito = null}) {
+    const [fechaPrimerPago, setFechaPrimerPago] = useState('');
 
     const [simulacion, setSimulacion] = useState(null);
     const [confirmado, setConfirmado] = useState(false);

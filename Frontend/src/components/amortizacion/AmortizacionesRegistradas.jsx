@@ -1,38 +1,12 @@
 import { useEffect, useState } from 'react';
-
-import {
-    Box,
-    Stack,
-    Typography,
-    TextField,
-    MenuItem,
-    Paper,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
-    TablePagination,
-    Chip,
-    IconButton,
-    Tooltip,
-    Alert,
-    CircularProgress,
-    InputAdornment,
-} from '@mui/material';
+import {Box,Stack,Typography,TextField,MenuItem,Paper,Table,TableBody,TableCell,TableContainer,TableHead,TableRow,
+    TablePagination,Chip,IconButton,Tooltip,Alert,CircularProgress,InputAdornment,} from '@mui/material';
 
 import SearchIcon from '@mui/icons-material/Search';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import RefreshIcon from '@mui/icons-material/Refresh';
-
 import { creditosApi } from '../../api/creditosApi';
-
-import {
-    formatearMoneda,
-    formatearPorcentaje,
-} from '../../utils/formatters';
-
+import {formatearMoneda,formatearPorcentaje,} from '../../utils/formatters';
 import CreditoDetalle from '../creditos/CreditoDetalle';
 
 const ESTADOS = [

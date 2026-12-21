@@ -1,23 +1,5 @@
-
-import {
-    Box,
-    Paper,
-    Typography,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
-    Chip,
-    Alert,
-    CircularProgress
-} from '@mui/material';
-
-import {
-    formatearMoneda,
-    formatearFecha
-} from '../../utils/formatters';
+import {Box,Paper,Typography,Table,TableBody,TableCell,TableContainer,TableHead,TableRow,Chip,Alert,CircularProgress} from '@mui/material';
+import {formatearMoneda,formatearFecha} from '../../utils/formatters';
 
 const coloresEstado = {
     PENDIENTE: 'warning',
@@ -27,13 +9,7 @@ const coloresEstado = {
     CANCELADA: 'default'
 };
 
-export default function AmortizacionTable({
-                                              cuotas = [],
-                                              resumen = null,
-                                              loading = false,
-                                              mostrarPagos = false
-                                          }) {
-
+export default function AmortizacionTable({cuotas = [],resumen = null,loading = false,mostrarPagos = false}) {
     if (loading) {
         return (
             <Box

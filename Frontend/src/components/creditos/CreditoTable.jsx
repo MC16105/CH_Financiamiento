@@ -1,21 +1,5 @@
-
-import {
-    Box,
-    Paper,
-    Typography,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
-    TablePagination,
-    Chip,
-    Stack,
-    Tooltip,
-    IconButton,
-    CircularProgress
-} from '@mui/material';
+import {Box,Paper,Typography,Table,TableBody,TableCell,TableContainer,TableHead,TableRow,TablePagination,Chip,Stack,Tooltip,
+    IconButton,CircularProgress} from '@mui/material';
 
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import EditIcon from '@mui/icons-material/Edit';
@@ -23,13 +7,7 @@ import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined';
 import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 import PaymentsIcon from '@mui/icons-material/Payments';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
-
-import {
-    formatearMoneda,
-    formatearFecha,
-    formatearPorcentaje
-} from '../../utils/formatters';
-
+import {formatearMoneda,formatearFecha,formatearPorcentaje} from '../../utils/formatters';
 import {
     ESTADO_CREDITO,
     COLORES_ESTADO_CREDITO

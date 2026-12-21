@@ -1,25 +1,8 @@
-
 import { useEffect, useState } from 'react';
-
-import {
-    Dialog,
-    DialogTitle,
-    DialogContent,
-    DialogActions,
-    TextField,
-    Autocomplete,
-    Button,
-    Box,
-    Stack,
-    Typography,
-    Alert,
-    Chip,
-    CircularProgress
+import {Dialog,DialogTitle,DialogContent,DialogActions,TextField,Autocomplete,Button,Box,Stack,Typography,Alert,Chip,CircularProgress
 } from '@mui/material';
-
 import SaveIcon from '@mui/icons-material/Save';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
-
 import { creditosApi } from '../../api/creditosApi';
 import { clientesApi } from '../../api/clientesApi';
 

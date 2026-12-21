@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-
 import {
     Box,
     Paper,
@@ -13,35 +12,25 @@ import {
     Tooltip,
     Alert,
     Snackbar,
-    Dialog,
-    DialogTitle,
-    DialogContent,
-    DialogActions
 } from '@mui/material';
 
 import AddIcon from '@mui/icons-material/Add';
 import SearchIcon from '@mui/icons-material/Search';
 import RefreshIcon from '@mui/icons-material/Refresh';
-import CalculateIcon from '@mui/icons-material/Calculate';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import PendingActionsIcon from '@mui/icons-material/PendingActions';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined';
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import FilterAltOffIcon from '@mui/icons-material/FilterAltOff';
-
 import { useAuth } from '../context/AuthContext';
-
 import { creditosApi } from '../api/creditosApi';
-
 import {
     ESTADO_CREDITO,
     ESTADOS_CREDITO
 } from '../constants/creditos';
-
 import CreditoTable from '../components/creditos/CreditoTable';
 import CreditoForm from '../components/creditos/CreditoForm';
 import CreditoDetalle from '../components/creditos/CreditoDetalle';
-import SimuladorCredito from '../components/creditos/SimuladorCredito';
 import AprobarCreditoDialog from '../components/creditos/AprobarCreditoDialog';
 import RechazarCreditoDialog from '../components/creditos/RechazarCreditoDialog';
 import DesembolsarCreditoDialog from '../components/creditos/DesembolsarCreditoDialog';
@@ -50,18 +39,12 @@ const DIALOGO = Object.freeze({
     CREAR: 'CREAR',
     EDITAR: 'EDITAR',
     DETALLE: 'DETALLE',
-    SIMULAR: 'SIMULAR',
     APROBAR: 'APROBAR',
     RECHAZAR: 'RECHAZAR',
     DESEMBOLSAR: 'DESEMBOLSAR'
 });
 
-function TarjetaResumen({
-                            titulo,
-                            valor,
-                            icono,
-                            color = 'success.main'
-                        }) {
+function TarjetaResumen({titulo,valor,icono,color = 'success.main'}) {
     return (
         <Paper
             variant="outlined"
@@ -324,12 +307,6 @@ export default function Creditos() {
         abrirDialogo(DIALOGO.CREAR);
     };
 
-    const abrirSimulador = () => {
-        if (!canEdit) return;
-
-        abrirDialogo(DIALOGO.SIMULAR);
-    };
-
     const verCredito = (credito) => {
         abrirDialogo(DIALOGO.DETALLE, credito);
     };
@@ -466,15 +443,6 @@ export default function Creditos() {
                             }}
                             spacing={1.5}
                         >
-                            <Button
-                                variant="outlined"
-                                color="success"
-                                startIcon={<CalculateIcon />}
-                                onClick={abrirSimulador}
-                            >
-                                Simulador
-                            </Button>
-
                             <Button
                                 variant="contained"
                                 color="success"
@@ -737,36 +705,6 @@ export default function Creditos() {
                 }
                 onClose={cerrarDialogo}
             />
-
-            {/* SIMULADOR */}
-
-            {canEdit && (
-                <Dialog
-                    open={dialogo === DIALOGO.SIMULAR}
-                    onClose={cerrarDialogo}
-                    fullWidth
-                    maxWidth="lg"
-                >
-                    <DialogTitle>
-                        Simulador de financiamiento
-                    </DialogTitle>
-
-                    <DialogContent dividers>
-                        {dialogo === DIALOGO.SIMULAR && (
-                            <SimuladorCredito />
-                        )}
-                    </DialogContent>
-
-                    <DialogActions>
-                        <Button
-                            onClick={cerrarDialogo}
-                            color="inherit"
-                        >
-                            Cerrar
-                        </Button>
-                    </DialogActions>
-                </Dialog>
-            )}
 
             {/* APROBACIÓN */}
 

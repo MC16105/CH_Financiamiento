@@ -1,21 +1,5 @@
-
 import { useEffect, useState } from 'react';
-
-import {
-    Dialog,
-    DialogTitle,
-    DialogContent,
-    DialogActions,
-    Button,
-    Box,
-    Stack,
-    Typography,
-    Paper,
-    Chip,
-    Alert,
-    Divider,
-    CircularProgress,
-    IconButton
+import {Dialog,DialogTitle,DialogContent,DialogActions,Button,Box,Stack,Typography,Paper,Chip,Alert,Divider,CircularProgress,IconButton
 } from '@mui/material';
 
 import CloseIcon from '@mui/icons-material/Close';
@@ -23,15 +7,8 @@ import PersonIcon from '@mui/icons-material/Person';
 import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
 import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
-
 import { creditosApi } from '../../api/creditosApi';
-
-import {
-    formatearMoneda,
-    formatearFecha,
-    formatearPorcentaje
-} from '../../utils/formatters';
-
+import {formatearMoneda,formatearFecha,formatearPorcentaje} from '../../utils/formatters';
 import {
     ESTADO_CREDITO,
     COLORES_ESTADO_CREDITO

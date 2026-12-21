@@ -1,41 +1,12 @@
-
 import { useEffect, useState } from 'react';
-
-import {
-    Dialog,
-    DialogTitle,
-    DialogContent,
-    DialogActions,
-    Button,
-    TextField,
-    Typography,
-    Box,
-    Stack,
-    Paper,
-    Alert,
-    Chip,
-    Checkbox,
-    FormControlLabel,
-    CircularProgress
-} from '@mui/material';
-
+import {Dialog,DialogTitle,DialogContent,DialogActions,Button,TextField,Typography,Box,Stack,Paper,Alert,Chip,Checkbox,
+    FormControlLabel,CircularProgress} from '@mui/material';
 import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
-
 import { creditosApi } from '../../api/creditosApi';
-
-import {
-    formatearMoneda,
-    formatearPorcentaje
-} from '../../utils/formatters';
-
+import {formatearMoneda,formatearPorcentaje} from '../../utils/formatters';
 import { ESTADO_CREDITO } from '../../constants/creditos';
 
-export default function RechazarCreditoDialog({
-                                                  open,
-                                                  onClose,
-                                                  onSaved,
-                                                  credito = null
-                                              }) {
+export default function RechazarCreditoDialog({open,onClose,onSaved,credito = null}) {
     const [motivo, setMotivo] = useState('');
     const [confirmado, setConfirmado] = useState(false);
 
