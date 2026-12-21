@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\TipoPersona;
 use App\Models\Base\BaseEntity;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Cliente extends BaseEntity
 {
@@ -35,6 +36,11 @@ class Cliente extends BaseEntity
         return array_merge(parent::casts(), [
             'tipo_persona' => TipoPersona::class,
         ]);
+    }
+
+    public function creditos(): HasMany
+    {
+        return $this->hasMany(Credito::class);
     }
 
     public function gestor(): BelongsTo
