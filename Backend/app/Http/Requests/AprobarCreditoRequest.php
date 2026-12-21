@@ -2,28 +2,41 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AprobarCreditoRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return false;
+        $user = $this->user('api');
+
+        return $user
+            && $user->activo
+            && $user->role?->nombre === 'PRODUCCION';
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            //
+            'fecha_primer_pago' => [
+                'required',
+                'date_format:Y-m-d',
+                'after:today'
+            ]
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'fecha_primer_pago.required' =>
+                'Debe indicar la fecha del primer pago.',
+
+            'fecha_primer_pago.date_format' =>
+                'La fecha debe tener el formato YYYY-MM-DD.',
+
+            'fecha_primer_pago.after' =>
+                'El primer pago debe ser posterior a hoy.'
         ];
     }
 }

@@ -8,6 +8,7 @@ use InvalidArgumentException;
 class AmortizacionService
 {
     private const PRECISION = 30;
+    private const MAX_MONTO = '999999999999.99';
 
     public function calcular(
         string $monto,
@@ -44,7 +45,7 @@ class AmortizacionService
 
         $cuotas = [];
 
-        $fechaBase = CarbonImmutable::parse(
+        $fechaBase = $this->validarFecha(
             $fechaPrimerPago
         );
 
@@ -126,6 +127,20 @@ class AmortizacionService
             ];
         }
 
+        foreach ([
+                     $cuotaMensual,
+                     $totalIntereses,
+                     $totalPagar
+                 ] as $valor) {
+
+            if (bccomp($valor, self::MAX_MONTO, 2) > 0) {
+                throw new InvalidArgumentException(
+                    'El resultado supera la capacidad '
+                    . 'monetaria permitida.'
+                );
+            }
+        }
+
         return [
             'monto' => $monto,
             'tasa_interes' => bcadd(
@@ -140,6 +155,30 @@ class AmortizacionService
             'saldo_pendiente' => $totalPagar,
             'cuotas' => $cuotas
         ];
+    }
+
+    private function validarFecha(
+        string $fecha
+    ): CarbonImmutable {
+
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/D', $fecha)) {
+            throw new InvalidArgumentException(
+                'El formato de fecha no es válido.'
+            );
+        }
+
+        [$anio, $mes, $dia] = array_map(
+            'intval',
+            explode('-', $fecha)
+        );
+
+        if (!checkdate($mes, $dia, $anio)) {
+            throw new InvalidArgumentException(
+                'La fecha indicada no existe.'
+            );
+        }
+
+        return CarbonImmutable::parse($fecha);
     }
 
     private function calcularCuota(
