@@ -7,6 +7,7 @@ import ProtectedRoute from '../components/ProtectedRoute';
 import MainLayout from '../layouts/MainLayout';
 import Users from '../pages/Users';
 import Clientes from '../pages/Clientes';
+import Creditos from '../pages/Creditos';
 export default function AppRoutes() {
     return (
         <Routes>
@@ -37,9 +38,17 @@ export default function AppRoutes() {
                     </Route>
 
                     <Route
-                        path="/creditos"
-                        element={<ComingSoon title="Créditos" />}
-                    />
+                        element={
+                            <ProtectedRoute
+                                roles={['ADMIN', 'PRODUCCION', 'GESTOR']}
+                            />
+                        }
+                    >
+                        <Route
+                            path="/creditos"
+                            element={<Creditos />}
+                        />
+                    </Route>
 
                     <Route
                         path="/amortizacion"
