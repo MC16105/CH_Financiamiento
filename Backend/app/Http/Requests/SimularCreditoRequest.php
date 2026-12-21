@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests;
 
+use App\Support\FechaNegocio;
+
 class SimularCreditoRequest extends StoreCreditoRequest
 {
     public function rules(): array
@@ -16,7 +18,7 @@ class SimularCreditoRequest extends StoreCreditoRequest
         $rules['fecha_primer_pago'] = [
             'required',
             'date_format:Y-m-d',
-            'after:today'
+            'after:' . FechaNegocio::hoy()
         ];
 
         return $rules;

@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use App\Support\FechaNegocio;
 
 class AprobarCreditoRequest extends FormRequest
 {
@@ -21,7 +22,7 @@ class AprobarCreditoRequest extends FormRequest
             'fecha_primer_pago' => [
                 'required',
                 'date_format:Y-m-d',
-                'after:today'
+                'after:' . FechaNegocio::hoy()
             ]
         ];
     }

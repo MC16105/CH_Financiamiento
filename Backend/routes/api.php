@@ -7,6 +7,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\GestorController;
+use App\Http\Controllers\CreditoController;
 
 //Conexion Estable
 Route::get('/health', function () {
@@ -113,3 +114,46 @@ Route::middleware('auth:api')->group(function () {
     ]);
 
 });
+
+// CRÉDITOS
+
+Route::middleware(['auth:api', 'active']) ->prefix('creditos') ->group(function () {
+
+    Route::get('/', [
+        CreditoController::class, 'index'
+    ]);
+
+    Route::post('/simular', [
+        CreditoController::class, 'simular'
+    ]);
+
+    Route::post('/', [
+        CreditoController::class, 'store'
+    ]);
+
+    Route::get('/{credito}', [
+        CreditoController::class, 'show'
+    ])->whereNumber('credito');
+
+    Route::put('/{credito}', [
+        CreditoController::class, 'update'
+    ])->whereNumber('credito');
+
+    Route::patch('/{credito}/aprobar', [
+        CreditoController::class, 'aprobar'
+    ])->whereNumber('credito');
+
+    Route::patch('/{credito}/rechazar', [
+        CreditoController::class, 'rechazar'
+    ])->whereNumber('credito');
+
+    Route::patch('/{credito}/desembolsar', [
+        CreditoController::class, 'desembolsar'
+    ])->whereNumber('credito');
+
+    Route::get('/{credito}/cuotas', [
+        CreditoController::class, 'cuotas'
+    ])->whereNumber('credito');
+
+});
+
