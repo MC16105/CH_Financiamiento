@@ -8,6 +8,7 @@ import MainLayout from '../layouts/MainLayout';
 import Users from '../pages/Users';
 import Clientes from '../pages/Clientes';
 import Creditos from '../pages/Creditos';
+import Amortizacion from '../pages/Amortizacion';
 export default function AppRoutes() {
     return (
         <Routes>
@@ -52,7 +53,7 @@ export default function AppRoutes() {
 
                     <Route
                         path="/amortizacion"
-                        element={<ComingSoon title="Amortización" />}
+                        element={<Amortizacion />}
                     />
 
                     <Route
