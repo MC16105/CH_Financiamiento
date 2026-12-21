@@ -1,8 +1,4 @@
-import {
-    Routes,
-    Route,
-    Navigate
-} from 'react-router-dom';
+import {Routes, Route,Navigate} from 'react-router-dom';
 
 import Login from '../pages/Login';
 import Dashboard from '../pages/Dashboard';
@@ -10,6 +6,7 @@ import ComingSoon from '../pages/ComingSoon';
 import ProtectedRoute from '../components/ProtectedRoute';
 import MainLayout from '../layouts/MainLayout';
 import Users from '../pages/Users';
+import Clientes from '../pages/Clientes';
 export default function AppRoutes() {
     return (
         <Routes>
@@ -28,10 +25,16 @@ export default function AppRoutes() {
                         element={<Dashboard />}
                     />
 
-                    <Route
-                        path="/clientes"
-                        element={<ComingSoon title="Clientes" />}
-                    />
+                    <Route element={
+                                <ProtectedRoute
+                                   roles={['ADMIN', 'PRODUCCION', 'GESTOR']}
+                               />
+                           }>
+                        <Route
+                            path="/clientes"
+                            element={<Clientes />}
+                        />
+                    </Route>
 
                     <Route
                         path="/creditos"
